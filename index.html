@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Demo · Reservas HalpMe en tu web</title>
+  <style>
+    :root {
+      --bg: #f7f4ef; --surface: #ffffff; --ink: #1f1b16; --muted: #6b645b;
+      --line: #e6e0d6; --accent: #8a4b2a; --demo-bg: #1f1b16; --demo-ink: #f7f4ef;
+      --radius: 14px;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+    a { color: var(--accent); }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    /* Demo bar: what this page is and how to configure it. */
+    .demo { background: var(--demo-bg); color: var(--demo-ink); font-size: 14px; }
+    .demo .wrap { padding-top: 12px; padding-bottom: 12px; }
+    .demo strong { font-weight: 650; }
+    .demo details { margin-top: 6px; }
+    .demo summary { cursor: pointer; color: #e8c9a8; }
+    .demo ol { margin: 8px 0 4px; padding-left: 20px; }
+    .demo li { margin: 4px 0; }
+    .demo code { background: rgba(255,255,255,.1); padding: 1px 6px; border-radius: 4px; font-size: 13px; }
+    .demo form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+    .demo label { font-weight: 600; }
+    .demo input { flex: 1 1 240px; min-width: 0; padding: 9px 12px; border-radius: 8px; border: 1px solid #4a4239;
+      background: #2b2620; color: var(--demo-ink); font: inherit; }
+    .demo input::placeholder { color: #a39a8f; }
+    .demo button { padding: 9px 16px; border-radius: 8px; border: 0; background: #e8c9a8; color: #1f1b16;
+      font: inherit; font-weight: 650; cursor: pointer; }
+    .demo button.secondary { background: transparent; color: #e8c9a8; border: 1px solid #6b5a49; }
+    .demo :focus-visible { outline: 2px solid #e8c9a8; outline-offset: 2px; }
+    .demo .hint { color: #c9c0b4; margin-top: 6px; }
+
+    /* The fictitious business website. */
+    header.site { background: var(--surface); border-bottom: 1px solid var(--line); }
+    header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+    .brand { font: 700 22px/1.2 var(--serif); letter-spacing: -.01em; }
+    nav.site a { color: var(--muted); text-decoration: none; margin-left: 20px; font-size: 15px; }
+    nav.site a:hover { color: var(--ink); }
+    .hero { padding: 56px 0 24px; }
+    .eyebrow { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+    .hero h1 { font: 700 clamp(32px, 5vw, 52px)/1.1 var(--serif); margin: 12px 0 14px; max-width: 18ch; letter-spacing: -.02em; }
+    .hero p { color: var(--muted); max-width: 56ch; margin: 0; font-size: 17px; }
+    section.book { padding: 32px 0 56px; }
+    section.book h2 { font: 700 28px/1.2 var(--serif); margin: 0 0 4px; }
+    section.book .lead { color: var(--muted); margin: 0 0 20px; }
+    .frame { min-height: 200px; }
+    .frame iframe { display: block; }
+    .empty { border: 1px dashed var(--line); border-radius: var(--radius); background: var(--surface);
+      padding: 32px; text-align: center; color: var(--muted); }
+    .help { margin-top: 16px; font-size: 14px; color: var(--muted); }
+    .help summary { cursor: pointer; color: var(--accent); }
+    .help ul { margin: 8px 0 0; padding-left: 20px; }
+    footer.site { border-top: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: 14px; }
+    footer.site .wrap { padding-top: 20px; padding-bottom: 20px; }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 16px; }
+      nav.site { display: none; }
+      .hero { padding: 36px 0 16px; }
+      .demo button { flex: 1 1 auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo" role="region" aria-label="Demostración de HalpMe">
+    <div class="wrap">
+      <strong>Demostración de HalpMe.</strong> Esta página simula la web de un negocio para probar la reserva embebida. No es la web de ningún negocio real.
+      <form id="demo-form">
+        <label for="slug">Negocio</label>
+        <input id="slug" name="b" autocomplete="off" spellcheck="false"
+          placeholder="Enlace de reservas o slug del negocio">
+        <input id="name" name="nombre" autocomplete="off" placeholder="Nombre a mostrar (opcional)" aria-label="Nombre a mostrar">
+        <button type="submit">Ver reservas</button>
+        <button type="button" class="secondary" id="copy" hidden>Copiar enlace de esta demo</button>
+      </form>
+      <details>
+        <summary>Cómo configurarlo en HalpMe (2 minutos)</summary>
+        <ol>
+          <li>En la webapp de HalpMe, con la cuenta del negocio: <strong>Ajustes › Enlace › «Insertar en tu web»</strong>.</li>
+          <li>Activa la reserva embebida y escribe como dominio <code>https://halpmee.github.io</code>. Guarda.</li>
+          <li>Vuelve aquí, pega el enlace de reservas del negocio (o su slug) y pulsa «Ver reservas».</li>
+        </ol>
+        <div class="hint">Requisitos: negocio en Colombia con plan de pago. Las reservas que hagas aquí son reales: usa un negocio de prueba o cancélalas después.</div>
+      </details>
+    </div>
+  </div>
+
+  <header class="site">
+    <div class="wrap">
+      <div class="brand" id="brand">Tu negocio</div>
+      <nav class="site" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#reservar">Reservar</a><a href="#contacto">Contacto</a></nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <div class="wrap">
+      <div class="hero">
+        <span class="eyebrow">Reserva en línea</span>
+        <h1>Agenda tu cita sin salir de nuestra web</h1>
+        <p>Elige el servicio, el profesional y el horario. La confirmación te llega al instante.</p>
+      </div>
+      <section class="book" id="reservar" aria-labelledby="book-title">
+        <h2 id="book-title">Reservar</h2>
+        <p class="lead">Disponibilidad en tiempo real.</p>
+        <div class="frame" id="slot">
+          <div class="empty">Escribe arriba el enlace de reservas o el slug del negocio para ver su página de reservas aquí.</div>
+        </div>
+        <details class="help">
+          <summary>¿Ves un recuadro vacío, un error o el aviso «Reserva en HalpMe»?</summary>
+          <ul>
+            <li>En Ajustes › «Insertar en tu web» la reserva embebida debe estar activada y el dominio debe ser exactamente <code>https://halpmee.github.io</code>, sin ruta ni barra al final.</li>
+            <li>El negocio tiene que estar en Colombia y con un plan de pago.</li>
+            <li>Revisa que el slug sea el del enlace de reservas del negocio.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site" id="contacto">
+    <div class="wrap">Sitio de demostración de HalpMe · Las reservas se gestionan con HalpMe.</div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      // Only for HalpMe's own testing: production is the default.
+      var api = (params.get('api') || 'https://halpme.ee').replace(/\/+$/, '');
+      var lang = /^(es|en|pt|ee|ru)$/.test(params.get('lang') || '') ? params.get('lang') : 'es';
+      var form = document.getElementById('demo-form');
+      var slugInput = document.getElementById('slug');
+      var nameInput = document.getElementById('name');
+      var copyBtn = document.getElementById('copy');
+
+      // Accepts a bare slug or any HalpMe booking link (/b/slug, /es/b/slug, /embed/b/slug).
+      function toSlug(value) {
+        var v = (value || '').trim();
+        if (!v) return '';
+        var m = v.match(/\/b\/([^/?#\s]+)/);
+        if (m) v = decodeURIComponent(m[1]);
+        v = v.replace(/^\/+|\/+$/g, '').toLowerCase();
+        return /^[a-z0-9][a-z0-9_-]*$/.test(v) ? v : '';
+      }
+
+      function render(slug, name) {
+        document.getElementById('brand').textContent = name || 'Tu negocio';
+        document.title = (name || 'Tu negocio') + ' · Reservar';
+        var slot = document.getElementById('slot');
+        slot.textContent = '';
+        if (!slug) {
+          var empty = document.createElement('div');
+          empty.className = 'empty';
+          empty.textContent = 'Escribe arriba el enlace de reservas o el slug del negocio para ver su página de reservas aquí.';
+          slot.appendChild(empty);
+          copyBtn.hidden = true;
+          return;
+        }
+        // Same markup HalpMe gives in Ajustes › «Insertar en tu web».
+        var frame = document.createElement('iframe');
+        frame.src = api + '/' + lang + '/embed/b/' + encodeURIComponent(slug);
+        frame.title = 'Reservar en ' + (name || 'el negocio');
+        frame.setAttribute('data-halpme-booking', '');
+        frame.setAttribute('allow', 'identity-credentials-get');
+        frame.style.cssText = 'width:100%;height:720px;border:0';
+        slot.appendChild(frame);
+        if (!window.__halpmeBookingEmbed) {
+          var s = document.createElement('script');
+          s.src = api + '/js/booking-embed.js';
+          s.async = true;
+          document.body.appendChild(s);
+        }
+        copyBtn.hidden = false;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var slug = toSlug(slugInput.value);
+        if (!slug) {
+          slugInput.setCustomValidity('Pega el enlace de reservas del negocio o su slug.');
+          slugInput.reportValidity();
+          return;
+        }
+        slugInput.setCustomValidity('');
+        var next = new URLSearchParams(location.search);
+        next.set('b', slug);
+        if (nameInput.value.trim()) next.set('nombre', nameInput.value.trim()); else next.delete('nombre');
+        history.replaceState(null, '', location.pathname + '?' + next.toString());
+        slugInput.value = slug;
+        render(slug, nameInput.value.trim());
+      });
+      slugInput.addEventListener('input', function () { slugInput.setCustomValidity(''); });
+
+      copyBtn.addEventListener('click', function () {
+        var done = function () { copyBtn.textContent = 'Enlace copiado'; setTimeout(function () { copyBtn.textContent = 'Copiar enlace de esta demo'; }, 2000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(done, function () {});
+      });
+
+      var initial = toSlug(params.get('b'));
+      var initialName = (params.get('nombre') || '').slice(0, 80);
+      slugInput.value = initial;
+      nameInput.value = initialName;
+      render(initial, initialName);
+    })();
+  </script>
+</body>
+</html>
